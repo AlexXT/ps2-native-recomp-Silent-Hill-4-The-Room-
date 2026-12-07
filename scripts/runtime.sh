@@ -58,4 +58,7 @@ shared_runtime() {
     runtime_ready=1
   fi
   runtime_lib="$dir/libps2runtime.a"
+  if [ ! -f "$runtime_lib" ] && [ -f "$dir/ps2runtime.lib" ]; then
+    runtime_lib="$dir/ps2runtime.lib"
+  fi
 }
