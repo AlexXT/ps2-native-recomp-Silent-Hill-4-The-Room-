@@ -1,17 +1,33 @@
-# ps2-native-recomp
+# ps2-native-recomp — Silent Hill 4 fork
 
-Turns a PS2 game disc you own into a native Windows or Linux program by static recompilation: the code of the PS2's
-main processor is translated to C++ and compiled, and the rest of the console is emulated. 62 games work as far as they
-have been tested, 35 of them out of the box, with no game-specific code in the runtime. God of War II has been played from start to
-end. **This project is at an early stage** and still changes a lot.
+This is a fork of [exoteric33/ps2-native-recomp](https://github.com/exoteric33/ps2-native-recomp),
+focused on **Silent Hill 4 – The Room** on the original PlayStation 2.
+
+Retail **Silent Hill 4** (`SLKA-25149`, Japanese) has been recompiled and plays on this runtime:
+it boots, plays the opening, and reaches the full New Game / Continue / Load / Options menu.
+The game code was recompiled from the disc as-is — no game-specific code was added to the runtime.
+The E3 trial (`SLUS-208.73`) also boots to its stage menu here. See [SH4_PORT_NOTES.md](SH4_PORT_NOTES.md)
+for the tested discs, exact results and the Windows build fixes used.
+
+The upstream project turns a PS2 game disc you own into a native Windows or Linux program by
+static recompilation: the code of the PS2's main processor is translated to C++ and compiled,
+and the rest of the console is emulated. 62 games work as far as they have been tested, 35 of them
+out of the box, with no game-specific code in the runtime. God of War II has been played from start
+to end. **This project is at an early stage** and still changes a lot.
 
 **How it works, from the disc to the picture: [read the explanation](#how-it-works).**
 
 Built on [ps2-web-recomp](https://github.com/snuri00/ps2-web-recomp) by Samir Nuri (MIT).
 
+**Fork-specific files:** [SH4_PORT_NOTES.md](SH4_PORT_NOTES.md) (playtest notes and Windows fixes),
+[UPSTREAM_REPORT.md](UPSTREAM_REPORT.md) (draft of the upstream issue that was filed as
+[exoteric33/ps2-native-recomp#230](https://github.com/exoteric33/ps2-native-recomp/issues/230)).
+
 https://github.com/user-attachments/assets/32487cfd-b222-4e72-9c46-1fe71fafbd08
 
-**35 games ran out of the box, with no game-specific code in the runtime:** God of War, Gran Turismo 4, Tekken 4, The King of Fighters XI, God Hand, Ecco the
+**Games tested in this fork (out of the box):** Silent Hill 4 – The Room (Japan, `SLKA-25149`), and its E3 trial (`SLUS-208.73`). Both boot to their menus; see [SH4_PORT_NOTES.md](SH4_PORT_NOTES.md).
+
+**35 games ran out of the box upstream, with no game-specific code in the runtime:** God of War, Gran Turismo 4, Tekken 4, The King of Fighters XI, God Hand, Ecco the
 Dolphin: Defender of the Future, The Super Dimension Fortress Macross, Armored Trooper VOTOMS, Ben 10: Alien Force, Samurai
 Western, Thunder Force VI, Raiden III, Heavenly Guardian, Shin Megami Tensei: Nocturne, Persona 4, Tales of the Abyss, Digimon World Data Squad, Football Kingdom, College Basketball 2K5, Castlevania: Lament of Innocence, Auto Modellista, Viewtiful Joe, Hudson Selection Vol. 4: Takahashi Meijin no Boukenjima, Robot Alchemic Drive, Altered Beast, Mister Moskeeto, Twisted Metal: Head-On, Quake III Revolution, Sonic Heroes, Return to Castle Wolfenstein: Operation Resurrection, SpongeBob SquarePants: Battle for Bikini Bottom, Tony Hawk's Pro Skater 3, Peter Jackson's King Kong, No One Lives Forever and Red Faction. *Out of the box* means nobody changed anything for these games: the
 tool recompiled the disc as it is, and the game played (as far as it has been played, see [*What runs*](#what-runs)). Gran Turismo 4 needs one small build step that
